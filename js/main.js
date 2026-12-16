@@ -1,8 +1,9 @@
 import { HackerNewsService } from './api/hackerNewsService.js';
-import { NewsManager } from './newsManager.js';
+import { NewsManager, NEWS_PER_PAGE } from './newsManager.js';
 import { searchStories } from './utils.js';
 import { renderNews, showSkeleton, removeSkeleton, showMessage, showCounter, setButton } from './ui.js';
 
+// creo il service e lo passo al manager (dependency injection)
 const newsManager = new NewsManager(new HackerNewsService());
 const loadMoreButton = document.getElementById('load-more');
 const searchInput = document.getElementById('search');
@@ -23,10 +24,11 @@ function updateList() {
   }
 }
 
+// Carica le prossime 10 news e aggiorna la pagina
 async function loadNews() {
   setButton(true, false);
   showMessage('');
-  showSkeleton(10);
+  showSkeleton(NEWS_PER_PAGE);
 
   try {
     // la lista degli ID la scarico solo la prima volta
@@ -37,6 +39,7 @@ async function loadNews() {
     allStories = allStories.concat(stories);
     removeSkeleton();
     updateList();
+    // index può superare il totale all'ultima pagina, quindi prendo il più piccolo
     showCounter(Math.min(newsManager.index, newsManager.ids.length), newsManager.ids.length);
   } catch (error) {
     console.error(error);
@@ -48,6 +51,9 @@ async function loadNews() {
   setButton(false, newsManager.ids.length === 0 || newsManager.hasMoreNews());
 }
 
+// la ricerca si aggiorna a ogni lettera scritta
 searchInput.addEventListener('input', updateList);
 loadMoreButton.addEventListener('click', loadNews);
+
+// all'avvio carico subito le prime 10
 loadNews();
