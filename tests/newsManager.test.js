@@ -1,10 +1,14 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { NewsManager } from '../js/newsManager.js';
 
-// service finto: 25 ID, la news 3 è cancellata (null)
+// service finto: 25 ID, la news 3 è cancellata (null) e la 4 è stata rimossa
 const fakeService = {
   getNewStoriesIds: async () => Array.from({ length: 25 }, (_, i) => i + 1),
-  getStory: async (id) => (id === 3 ? null : { id, title: 'News ' + id, time: 0 }),
+  getStory: async (id) => {
+    if (id === 3) return null;
+    if (id === 4) return { id, dead: true, time: 0 }; // rimossa dai moderatori, senza titolo
+    return { id, title: 'News ' + id, time: 0 };
+  },
 };
 
 describe('NewsManager', () => {
@@ -15,9 +19,9 @@ describe('NewsManager', () => {
     await manager.loadIds();
   });
 
-  test('carica le prime 10 news e scarta quelle null', async () => {
+  test('carica le prime 10 news e scarta quelle cancellate o rimosse', async () => {
     const stories = await manager.loadNextNews();
-    expect(stories.length).toBe(9);
+    expect(stories.length).toBe(8);
     expect(stories[0].id).toBe(1);
   });
 

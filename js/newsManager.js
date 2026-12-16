@@ -20,8 +20,8 @@ export class NewsManager {
     // faccio partire le 10 chiamate insieme invece di aspettarle una per una
     const stories = await Promise.all(nextIds.map((id) => this.service.getStory(id)));
 
-    // alcune news possono essere state cancellate e l'API restituisce null
-    return stories.filter((story) => story !== null && !story.deleted);
+    // alcune news sono cancellate (null) o rimosse dai moderatori (dead, senza titolo)
+    return stories.filter((story) => story !== null && !story.deleted && !story.dead && story.title);
   }
 
   hasMoreNews() {
