@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  // GitHub Pages serve l'app sotto /tongue-tech-news/
+  // il sito è su GitHub Pages all'indirizzo .../tongue-tech-news/
   base: '/tongue-tech-news/',
   build: {
-    // il sito ha due pagine: le notizie e la privacy policy
     rollupOptions: {
+      // le pagine da mettere nella build: le notizie e la privacy
       input: {
         main: 'index.html',
         privacy: 'privacy.html',
