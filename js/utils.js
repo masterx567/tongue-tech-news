@@ -42,3 +42,8 @@ export function getDomain(url) {
     return '';
   }
 }
+
+// Una news è "Nuova" se è uscita da meno di un'ora
+export function isNew(timestamp, now = Date.now()) {
+  return now / 1000 - timestamp < 3600;
+}

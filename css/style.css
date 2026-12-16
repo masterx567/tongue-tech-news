@@ -1,40 +1,53 @@
 /* --accent-dark serve per il pulsante: con il bianco sopra ha più contrasto */
-:root { --accent: #ff4d6d; --accent-dark: #d6204a; --bg: #faf7f5; --text: #1d1d1f; --muted: #5f5f66; }
+:root { --accent: #ff4d6d; --accent-dark: #d6204a; --bg: #faf7f5; --text: #1d1d1f; --muted: #5f5f66; --line: #ece8e5; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 
-.header { text-align: center; padding: 2rem 1rem 1rem; }
-.header h1 { margin: 0; font-size: 2.2rem; }
+/* header fisso in alto: resta visibile mentre scorri */
+.header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: .8rem 1rem; text-align: center; }
+.header h1 { margin: 0; font-size: 1.6rem; }
 .header h1 span { color: var(--accent); }
-.header p { color: var(--muted); margin: .5rem 0 0; }
+.header p { color: var(--muted); margin: .15rem 0 0; font-size: .9rem; }
 
-.container { max-width: 720px; margin: 0 auto; padding: 1rem; }
+.container { max-width: 720px; margin: 0 auto; padding: 1.25rem 1rem; }
 .news-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
 
-/* la card intera è il link */
-.news-card { display: block; background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); color: var(--text); text-decoration: none; transition: box-shadow .2s, transform .2s; }
-.news-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
-.news-card:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
-.news-card h2 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .5rem; }
-.news-card:hover h2 { color: var(--accent-dark); }
+/* card della news */
+.news-card { position: relative; background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: box-shadow .2s, transform .2s; }
+.news-card:not(.skeleton):hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
 
-.news-meta { margin: 0; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.news-source { font-weight: 600; }
+.news-top { display: flex; align-items: center; gap: .5rem; margin-bottom: .35rem; font-size: .8rem; }
+.news-source { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.badge { background: var(--accent-dark); color: #fff; font-size: .7rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; }
 
-.status { text-align: center; color: var(--muted); min-height: 1.5em; }
+.news-title { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .6rem; }
+.news-title a { color: var(--text); text-decoration: none; }
+/* trucco: il link del titolo si allarga su tutta la card */
+.news-title a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.news-card:hover .news-title a { color: var(--accent-dark); }
+.news-title a:focus-visible { outline: none; }
+.news-title a:focus-visible::after, .btn:focus-visible, .news-comments:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+
+.news-meta { margin: 0; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.news-date { margin-left: auto; }
+/* il link ai commenti sta sopra al link della card */
+.news-comments { position: relative; z-index: 1; color: var(--muted); text-decoration: none; }
+.news-comments:hover { color: var(--accent-dark); text-decoration: underline; }
+
+/* card di caricamento */
+.sk-line { height: .9rem; background: var(--line); border-radius: 6px; margin: .5rem 0; animation: pulse 1.2s ease-in-out infinite; }
+.sk-line.short { width: 25%; }
+.sk-line.medium { width: 60%; }
+@keyframes pulse { 50% { opacity: .45; } }
+
+.status { text-align: center; color: var(--muted); min-height: 1.5em; margin: .75rem 0 0; }
 .status.error { color: #c0392b; font-weight: 600; }
-.counter { text-align: center; color: var(--muted); font-size: .9rem; margin: 0; }
+.counter { text-align: center; color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
 
-.btn { display: block; margin: 1rem auto 2rem; padding: .85rem 2rem; border: 0; border-radius: 999px; background: var(--accent-dark); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.btn { display: block; margin: 1rem auto 1rem; padding: .85rem 2rem; border: 0; border-radius: 999px; background: var(--accent-dark); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
 .btn:hover { background: #b81a3e; }
 .btn:disabled { opacity: .6; cursor: wait; }
 .btn[hidden] { display: none; }
-
-/* sul telefono il pulsante è largo, così si preme facilmente col pollice */
-@media (max-width: 600px) {
-  .header h1 { font-size: 1.8rem; }
-  .btn { width: 100%; }
-}
 
 /* footer e pagina privacy */
 .footer { text-align: center; padding: 1.5rem 1rem 2rem; font-size: .9rem; color: var(--muted); }
@@ -45,3 +58,10 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 .policy a { color: var(--accent-dark); }
 .policy .back { display: inline-block; text-decoration: none; font-weight: 600; margin-bottom: .5rem; }
 .policy .updated { color: var(--muted); font-size: .9rem; }
+
+/* sul telefono il pulsante è largo, così si preme facilmente col pollice */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.35rem; }
+  .btn { width: 100%; }
+  .news-date { margin-left: 0; width: 100%; }
+}

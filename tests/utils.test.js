@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { formatDate, timeAgo, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
+import { formatDate, timeAgo, isNew, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
 
 describe('utils', () => {
   test('formatDate converte i secondi in data italiana', () => {
@@ -37,4 +37,10 @@ describe('timeAgo e getDomain', () => {
     expect(getDomain('https://www.github.com/pagina')).toBe('github.com');
     expect(getDomain('non è un url')).toBe('');
   });
+});
+
+test('isNew: nuova se uscita da meno di un\'ora', () => {
+  const now = Date.now();
+  expect(isNew(now / 1000 - 30 * 60, now)).toBe(true);
+  expect(isNew(now / 1000 - 2 * 3600, now)).toBe(false);
 });

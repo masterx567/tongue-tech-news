@@ -1,4 +1,4 @@
-import { formatDate, timeAgo, getDomain, getStoryLink, getStoryTitle } from './utils.js';
+import { formatDate, timeAgo, isNew, getDomain, getStoryLink, getStoryTitle } from './utils.js';
 
 const newsList = document.getElementById('news-list');
 const statusMessage = document.getElementById('status');
@@ -6,34 +6,56 @@ const counter = document.getElementById('counter');
 const loadMoreButton = document.getElementById('load-more');
 
 // Crea il <li> di una news.
-// Tutta la card è un link: così si può toccare ovunque, non solo sul titolo.
+// Il link del titolo copre tutta la card (vedi .news-title a::after nel CSS),
+// così si può toccare ovunque. Il link ai commenti resta cliccabile sopra.
 export function createNewsElement(story) {
   const li = document.createElement('li');
+  li.classList.add('news-card');
 
-  const link = document.createElement('a');
-  link.classList.add('news-card');
-  link.href = getStoryLink(story);
-  link.target = '_blank';
-
-  const title = document.createElement('h2');
-  title.textContent = getStoryTitle(story); // textContent e non innerHTML, per sicurezza
-
-  // sotto al titolo, più piccoli: da dove viene la news e quando è uscita
-  const meta = document.createElement('p');
-  meta.classList.add('news-meta');
-
+  // riga in alto: sito di provenienza e badge "Nuova"
+  const top = document.createElement('div');
+  top.classList.add('news-top');
   const source = document.createElement('span');
   source.classList.add('news-source');
   source.textContent = getDomain(getStoryLink(story));
+  top.appendChild(source);
+  if (isNew(story.time)) {
+    const badge = document.createElement('span');
+    badge.classList.add('badge');
+    badge.textContent = 'Nuova';
+    top.appendChild(badge);
+  }
+
+  const title = document.createElement('h2');
+  title.classList.add('news-title');
+  const link = document.createElement('a');
+  link.href = getStoryLink(story);
+  link.target = '_blank';
+  link.textContent = getStoryTitle(story); // textContent e non innerHTML, per sicurezza
+  title.appendChild(link);
+
+  // riga in basso: punti, commenti, autore e data
+  const meta = document.createElement('p');
+  meta.classList.add('news-meta');
+
+  const score = document.createElement('span');
+  score.textContent = `▲ ${story.score || 0} punti`;
+
+  const comments = document.createElement('a');
+  comments.classList.add('news-comments');
+  comments.href = `https://news.ycombinator.com/item?id=${story.id}`;
+  comments.target = '_blank';
+  comments.textContent = `💬 ${story.descendants || 0} commenti`;
+
+  const author = document.createElement('span');
+  author.textContent = `di ${story.by || 'anonimo'}`;
 
   const date = document.createElement('span');
+  date.classList.add('news-date');
   date.textContent = `${timeAgo(story.time)} · ${formatDate(story.time)}`;
 
-  meta.appendChild(source);
-  meta.appendChild(date);
-  link.appendChild(title);
-  link.appendChild(meta);
-  li.appendChild(link);
+  meta.append(score, comments, author, date);
+  li.append(top, title, meta);
   return li;
 }
 
@@ -41,6 +63,23 @@ export function showNews(stories) {
   stories.forEach((story) => {
     newsList.appendChild(createNewsElement(story));
   });
+}
+
+// Card grigie che lampeggiano mentre aspetto le news (come Instagram o YouTube)
+export function showSkeleton(quantity) {
+  for (let i = 0; i < quantity; i++) {
+    const li = document.createElement('li');
+    li.classList.add('news-card', 'skeleton');
+    li.setAttribute('aria-hidden', 'true');
+    li.innerHTML = '<div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line medium"></div>';
+    newsList.appendChild(li);
+  }
+  newsList.setAttribute('aria-busy', 'true');
+}
+
+export function removeSkeleton() {
+  document.querySelectorAll('.skeleton').forEach((card) => card.remove());
+  newsList.setAttribute('aria-busy', 'false');
 }
 
 export function showMessage(text, isError = false) {
