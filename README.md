@@ -12,7 +12,11 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 
 - All'avvio mostra le **10 news più recenti** con titolo, link e data di pubblicazione.
 - Il pulsante **Carica altre notizie** (il "Load more" della consegna) carica le 10 news successive e un contatore dice quante ne hai viste.
-- Tutta la card è cliccabile; sotto il titolo ci sono il sito di provenienza e da quanto tempo è uscita ("5 min fa").
+- Tutta la card è cliccabile.
+- Ogni card mostra sito di provenienza, punti, numero di commenti (con link alla discussione), autore e da quanto tempo è uscita ("5 min fa").
+- Le news con almeno 10 punti o 5 commenti hanno l'etichetta **Popolare**.
+- Mentre le news arrivano compaiono delle card grigie animate.
+- L'header resta fisso in alto mentre si scorre.
 - Su telefono il pulsante è largo, per premerlo facilmente col pollice.
 - Pagina **Privacy e Cookie Policy**: l'app non usa cookie né strumenti di tracciamento.
 - Se c'è un problema di rete compare un messaggio di errore.
