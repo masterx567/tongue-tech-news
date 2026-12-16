@@ -1,6 +1,6 @@
 # Tongue Tech News
 
-Web app che porta le ultime notizie del mondo tech direttamente sullo smartphone, in linea con la mission di **Tongue**: informazione rapida, chiara e pratica. I dati arrivano dalle [API ufficiali di Hacker News](https://github.com/HackerNews/API).
+Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https://github.com/HackerNews/API). L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando di lavorare nel team di **Tongue**, che porta l'informazione sugli smartphone in modo rapido e chiaro.
 
 ## 🔗 Demo online
 
@@ -8,60 +8,58 @@ Web app che porta le ultime notizie del mondo tech direttamente sullo smartphone
 
 ![Screenshot dell'app](img/screenshot.png)
 
-## Funzionalità
+## Cosa fa
 
-- All'avvio mostra le **10 news più recenti** (titolo, link, data di pubblicazione).
-- Pulsante **Load more** per caricare le 10 successive.
-- Gestione errori di rete e stato di caricamento.
-- Layout responsive, mobile first.
+- All'avvio mostra le **10 news più recenti** con titolo, link e data di pubblicazione.
+- Il pulsante **Load more** carica le 10 news successive.
+- Se c'è un problema di rete compare un messaggio di errore.
 
 ## Come funziona
 
-1. `GET /v0/newstories.json` → lista di ~500 ID (richiesta una sola volta).
-2. Per i 10 ID della pagina corrente: `GET /v0/item/{id}.json` in parallelo (`Promise.all`).
-3. Ogni click su *Load more* avanza il cursore di 10 ID e ripete il punto 2.
+1. L'app chiama `https://hacker-news.firebaseio.com/v0/newstories.json` e ottiene circa 500 ID.
+2. Prende i primi 10 ID e per ognuno chiama `https://hacker-news.firebaseio.com/v0/item/{id}.json`.
+3. Quando si clicca *Load more* prende i 10 ID successivi e ripete il punto 2.
 
-## Architettura e design pattern
-
-Pattern **Service Layer + Dependency Injection**: la logica API è separata dalla UI.
-
-| File | Responsabilità |
-|---|---|
-| `js/api/hnService.js` | Unico punto di contatto con Hacker News. Riceve il `fetch` come dipendenza → testabile senza rete. |
-| `js/newsFeed.js` | Stato della paginazione (lista ID + cursore). Riceve il service come dipendenza. |
-| `js/utils/format.js` | Funzioni pure: normalizzazione dati, formattazione date, hostname. |
-| `js/ui/render.js` | Creazione del DOM (usa `textContent`, niente XSS). |
-| `js/main.js` | Collega tutto: eventi, stato di caricamento, errori. |
+## Struttura del progetto
 
 ```
 ├── index.html
 ├── css/style.css
-├── js/
-│   ├── main.js
-│   ├── newsFeed.js
-│   ├── api/hnService.js
-│   ├── ui/render.js
-│   └── utils/format.js
 ├── img/
-└── tests/
+├── js/
+│   ├── api/hackerNewsService.js   → chiamate alle API (axios)
+│   ├── newsManager.js             → gestione degli ID e del "Load more"
+│   ├── ui.js                      → creazione degli elementi nella pagina
+│   ├── utils.js                   → formattazione data e link (lodash)
+│   └── main.js                    → avvio dell'app
+└── tests/                         → test con Vitest
 ```
+
+## Design pattern
+
+Ho usato un **Service** (`HackerNewsService`): è l'unica classe che sa come chiamare le API.
+`NewsManager` riceve il service nel costruttore e la parte grafica (`ui.js`) non fa mai chiamate HTTP.
+In questo modo nei test posso passare un service finto e provare la logica senza internet.
 
 ## Tecnologie
 
-- JavaScript ES6+ (ES modules)
-- [Vite](https://vitejs.dev/) – dev server e build
-- [Vitest](https://vitest.dev/) + jsdom – test
-- GitHub Pages + GitHub Actions – test e deploy automatici a ogni push
+- JavaScript ES6+ (classi, moduli, async/await)
+- [Vite](https://vitejs.dev/) per il server di sviluppo e la build
+- [Vitest](https://vitest.dev/) per i test
+- [Axios](https://axios-http.com/) per le chiamate HTTP
+- [Lodash](https://lodash.com/) (`_.get`) per leggere i dati delle news
+- GitHub Pages + GitHub Actions per il deploy
 
-## Avvio in locale
+## Avviare il progetto in locale
 
 ```bash
 npm install
-npm run dev      # server di sviluppo
-npm test         # test automatici
-npm run build    # build di produzione in dist/
+npm run dev
 ```
 
-## Test
+Altri comandi:
 
-Unit test su formattazione dati, service API (fetch mockato), paginazione (10 per pagina, fine lista, item nulli scartati) e rendering DOM.
+```bash
+npm test        # esegue i test
+npm run build   # crea la versione di produzione nella cartella dist
+```

@@ -1,28 +1,29 @@
-import { createHnService } from './api/hnService.js';
-import { createNewsFeed } from './newsFeed.js';
-import { renderNews } from './ui/render.js';
+import { HackerNewsService } from './api/hackerNewsService.js';
+import { NewsManager } from './newsManager.js';
+import { showNews, showMessage, setButton } from './ui.js';
 
-const list = document.getElementById('news-list');
-const status = document.getElementById('status');
-const button = document.getElementById('load-more');
-const feed = createNewsFeed(createHnService());
+const newsManager = new NewsManager(new HackerNewsService());
+const loadMoreButton = document.getElementById('load-more');
 
-async function loadMore() {
-  button.disabled = true;
-  status.className = 'status';
-  status.textContent = 'Caricamento…';
+async function loadNews() {
+  setButton(true, false);
+  showMessage('Caricamento...');
+
   try {
-    renderNews(list, await feed.loadNext());
-    status.textContent = '';
-  } catch (err) {
-    status.className = 'status error';
-    status.textContent = 'Errore nel caricamento delle notizie. Riprova.';
-    console.error(err);
-  } finally {
-    button.disabled = false;
-    button.hidden = !feed.hasMore();
+    // la lista degli ID la scarico solo la prima volta
+    if (newsManager.ids.length === 0) {
+      await newsManager.loadIds();
+    }
+    const stories = await newsManager.loadNextNews();
+    showNews(stories);
+    showMessage('');
+  } catch (error) {
+    console.error(error);
+    showMessage('Errore nel caricamento delle news, riprova.', true);
   }
+
+  setButton(false, newsManager.hasMoreNews());
 }
 
-button.addEventListener('click', loadMore);
-loadMore();
+loadMoreButton.addEventListener('click', loadNews);
+loadNews();
