@@ -20,10 +20,10 @@ test('il link ai commenti porta alla discussione su Hacker News', () => {
   expect(comments.textContent).toBe('💬 42 commenti');
 });
 
-test('badge "Nuova" solo per le news recenti', () => {
-  const recent = { ...story, time: Date.now() / 1000 - 60 };
-  expect(createNewsElement(recent).querySelector('.badge')).not.toBeNull();
-  expect(createNewsElement(story).querySelector('.badge')).toBeNull();
+test('badge "Popolare" solo per le news con molti punti o commenti', () => {
+  expect(createNewsElement(story).querySelector('.badge').textContent).toBe('Popolare');
+  const quiet = { ...story, score: 1, descendants: 0 };
+  expect(createNewsElement(quiet).querySelector('.badge')).toBeNull();
 });
 
 test('il titolo non viene interpretato come HTML', () => {

@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { formatDate, timeAgo, isNew, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
+import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
 
 describe('utils', () => {
   test('formatDate converte i secondi in data italiana', () => {
@@ -39,8 +39,14 @@ describe('timeAgo e getDomain', () => {
   });
 });
 
-test('isNew: nuova se uscita da meno di un\'ora', () => {
-  const now = Date.now();
-  expect(isNew(now / 1000 - 30 * 60, now)).toBe(true);
-  expect(isNew(now / 1000 - 2 * 3600, now)).toBe(false);
+test('isPopular: almeno 10 punti o 5 commenti', () => {
+  expect(isPopular({ score: 12, descendants: 0 })).toBe(true);
+  expect(isPopular({ score: 1, descendants: 6 })).toBe(true);
+  expect(isPopular({ score: 3 })).toBe(false);
+});
+
+test('plural sceglie singolare o plurale', () => {
+  expect(plural(1, 'punto', 'punti')).toBe('1 punto');
+  expect(plural(0, 'punto', 'punti')).toBe('0 punti');
+  expect(plural(5, 'commento', 'commenti')).toBe('5 commenti');
 });

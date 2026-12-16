@@ -1,4 +1,4 @@
-import { formatDate, timeAgo, isNew, getDomain, getStoryLink, getStoryTitle } from './utils.js';
+import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from './utils.js';
 
 const newsList = document.getElementById('news-list');
 const statusMessage = document.getElementById('status');
@@ -12,17 +12,17 @@ export function createNewsElement(story) {
   const li = document.createElement('li');
   li.classList.add('news-card');
 
-  // riga in alto: sito di provenienza e badge "Nuova"
+  // riga in alto: sito di provenienza e badge "Popolare"
   const top = document.createElement('div');
   top.classList.add('news-top');
   const source = document.createElement('span');
   source.classList.add('news-source');
   source.textContent = getDomain(getStoryLink(story));
   top.appendChild(source);
-  if (isNew(story.time)) {
+  if (isPopular(story)) {
     const badge = document.createElement('span');
     badge.classList.add('badge');
-    badge.textContent = 'Nuova';
+    badge.textContent = 'Popolare';
     top.appendChild(badge);
   }
 
@@ -39,13 +39,13 @@ export function createNewsElement(story) {
   meta.classList.add('news-meta');
 
   const score = document.createElement('span');
-  score.textContent = `▲ ${story.score || 0} punti`;
+  score.textContent = `▲ ${plural(story.score || 0, 'punto', 'punti')}`;
 
   const comments = document.createElement('a');
   comments.classList.add('news-comments');
   comments.href = `https://news.ycombinator.com/item?id=${story.id}`;
   comments.target = '_blank';
-  comments.textContent = `💬 ${story.descendants || 0} commenti`;
+  comments.textContent = `💬 ${plural(story.descendants || 0, 'commento', 'commenti')}`;
 
   const author = document.createElement('span');
   author.textContent = `di ${story.by || 'anonimo'}`;

@@ -43,7 +43,12 @@ export function getDomain(url) {
   }
 }
 
-// Una news è "Nuova" se è uscita da meno di un'ora
-export function isNew(timestamp, now = Date.now()) {
-  return now / 1000 - timestamp < 3600;
+// Una news è "Popolare" se ha almeno 10 punti o 5 commenti
+export function isPopular(story) {
+  return (story.score || 0) >= 10 || (story.descendants || 0) >= 5;
+}
+
+// "1 punto" ma "2 punti": scelgo singolare o plurale
+export function plural(n, singular, pluralWord) {
+  return n === 1 ? `${n} ${singular}` : `${n} ${pluralWord}`;
 }
