@@ -1,20 +1,18 @@
 import { HackerNewsService } from './api/hackerNewsService.js';
 import { NewsManager } from './newsManager.js';
-import { filterStories } from './utils.js';
+import { searchStories } from './utils.js';
 import { renderNews, showSkeleton, removeSkeleton, showMessage, showCounter, setButton } from './ui.js';
 
 const newsManager = new NewsManager(new HackerNewsService());
 const loadMoreButton = document.getElementById('load-more');
 const searchInput = document.getElementById('search');
-const chips = document.querySelectorAll('.chip');
 
-// tutte le news scaricate finora e il filtro scelto
+// tutte le news scaricate finora
 let allStories = [];
-let currentFilter = 'all';
 
-// Mostra solo le news che passano filtro e ricerca
+// Mostra solo le news che contengono la parola cercata
 function updateList() {
-  const visible = filterStories(allStories, currentFilter, searchInput.value);
+  const visible = searchStories(allStories, searchInput.value);
   renderNews(visible);
 
   if (allStories.length > 0 && visible.length === 0) {
@@ -49,19 +47,6 @@ async function loadNews() {
   // se gli ID non sono arrivati lascio il pulsante, così si può riprovare
   setButton(false, newsManager.ids.length === 0 || newsManager.hasMoreNews());
 }
-
-chips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    chips.forEach((c) => {
-      c.classList.remove('active');
-      c.setAttribute('aria-pressed', 'false');
-    });
-    chip.classList.add('active');
-    chip.setAttribute('aria-pressed', 'true');
-    currentFilter = chip.dataset.filter;
-    updateList();
-  });
-});
 
 searchInput.addEventListener('input', updateList);
 loadMoreButton.addEventListener('click', loadNews);

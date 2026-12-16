@@ -59,7 +59,7 @@ export function createNewsElement(story) {
   return li;
 }
 
-// Svuota la lista e mostra solo le news passate (serve per i filtri)
+// Svuota la lista e mostra solo le news passate (serve per la ricerca)
 export function renderNews(stories) {
   newsList.innerHTML = '';
   stories.forEach((story) => {

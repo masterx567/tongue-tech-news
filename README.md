@@ -17,7 +17,7 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 - Le news con almeno 10 punti o 5 commenti hanno l'etichetta **Popolare**.
 - Mentre le news arrivano compaiono delle card grigie animate.
 - L'header resta fisso in alto mentre si scorre.
-- **Ricerca** per parola e **filtri** (Tutte, Popolari, Show HN, Ask HN) sulle news già caricate.
+- **Ricerca** per parola tra le news già caricate.
 - **Tema scuro** automatico se il telefono o il computer lo usano.
 - Su telefono il pulsante è largo, per premerlo facilmente col pollice.
 - Pagina **Privacy e Cookie Policy**: l'app non usa cookie né strumenti di tracciamento.

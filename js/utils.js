@@ -53,17 +53,8 @@ export function plural(n, singular, pluralWord) {
   return n === 1 ? `${n} ${singular}` : `${n} ${pluralWord}`;
 }
 
-// Filtra le news già caricate in base al pulsante scelto e alla parola cercata
-export function filterStories(stories, filter, search) {
+// Tiene solo le news già caricate che contengono la parola cercata
+export function searchStories(stories, search) {
   const word = search.trim().toLowerCase();
-
-  return stories.filter((story) => {
-    const title = getStoryTitle(story);
-
-    if (filter === 'popular' && !isPopular(story)) return false;
-    if (filter === 'show' && !title.startsWith('Show HN')) return false;
-    if (filter === 'ask' && !title.startsWith('Ask HN')) return false;
-
-    return title.toLowerCase().includes(word);
-  });
+  return stories.filter((story) => getStoryTitle(story).toLowerCase().includes(word));
 }
