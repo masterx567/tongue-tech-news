@@ -4,7 +4,7 @@ Web app che porta le ultime notizie del mondo tech direttamente sullo smartphone
 
 ## 🔗 Demo online
 
-**👉 [Prova l'app](https://LINK-NETLIFY-QUI.netlify.app)**
+**👉 [Prova l'app](https://masterx567.github.io/tongue-tech-news/)**
 
 ## Funzionalità
 
@@ -49,7 +49,7 @@ Pattern **Service Layer + Dependency Injection**: la logica API è separata dall
 - JavaScript ES6+ (ES modules)
 - [Vite](https://vitejs.dev/) – dev server e build
 - [Vitest](https://vitest.dev/) + jsdom – test
-- Netlify – hosting
+- GitHub Pages + GitHub Actions – test e deploy automatici a ogni push
 
 ## Avvio in locale
 
