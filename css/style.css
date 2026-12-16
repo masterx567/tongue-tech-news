@@ -1,19 +1,37 @@
-:root { --accent: #ff4d6d; --bg: #faf7f5; --text: #1d1d1f; --muted: #6b6b70; }
+/* --accent-dark serve per il pulsante: con il bianco sopra ha più contrasto */
+:root { --accent: #ff4d6d; --accent-dark: #d6204a; --bg: #faf7f5; --text: #1d1d1f; --muted: #5f5f66; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
 .header { text-align: center; padding: 2rem 1rem 1rem; }
 .header h1 { margin: 0; font-size: 2.2rem; }
 .header h1 span { color: var(--accent); }
 .header p { color: var(--muted); margin: .5rem 0 0; }
+
 .container { max-width: 720px; margin: 0 auto; padding: 1rem; }
 .news-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-.news-item { background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-.news-item h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
-.news-item a { color: var(--text); text-decoration: none; }
-.news-item a:hover, .news-item a:focus { color: var(--accent); text-decoration: underline; }
-.news-meta { font-size: .85rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* la card intera è il link */
+.news-card { display: block; background: #fff; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); color: var(--text); text-decoration: none; transition: box-shadow .2s, transform .2s; }
+.news-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.12); transform: translateY(-2px); }
+.news-card:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+.news-card h2 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .5rem; }
+.news-card:hover h2 { color: var(--accent-dark); }
+
+.news-meta { margin: 0; font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.news-source { font-weight: 600; }
+
 .status { text-align: center; color: var(--muted); min-height: 1.5em; }
-.status.error { color: #c0392b; }
-.btn { display: block; margin: 1rem auto 2rem; padding: .75rem 2rem; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; }
+.status.error { color: #c0392b; font-weight: 600; }
+.counter { text-align: center; color: var(--muted); font-size: .9rem; margin: 0; }
+
+.btn { display: block; margin: 1rem auto 2rem; padding: .85rem 2rem; border: 0; border-radius: 999px; background: var(--accent-dark); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #b81a3e; }
 .btn:disabled { opacity: .6; cursor: wait; }
 .btn[hidden] { display: none; }
+
+/* sul telefono il pulsante è largo, così si preme facilmente col pollice */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.8rem; }
+  .btn { width: 100%; }
+}

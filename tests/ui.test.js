@@ -2,11 +2,12 @@
 import { test, expect } from 'vitest';
 import { createNewsElement } from '../js/ui.js';
 
-test('createNewsElement crea titolo e link', () => {
-  const li = createNewsElement({ id: 1, title: 'Ciao', url: 'https://example.com/', time: 0 });
+test('la card è un link con titolo, fonte e data', () => {
+  const li = createNewsElement({ id: 1, title: 'Ciao', url: 'https://www.example.com/', time: 0 });
   const link = li.querySelector('a');
-  expect(link.textContent).toBe('Ciao');
-  expect(link.href).toBe('https://example.com/');
+  expect(link.href).toBe('https://www.example.com/');
+  expect(link.querySelector('h2').textContent).toBe('Ciao');
+  expect(link.querySelector('.news-source').textContent).toBe('example.com');
 });
 
 test('il titolo non viene interpretato come HTML', () => {

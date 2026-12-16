@@ -20,3 +20,25 @@ export function getStoryLink(story) {
 export function getStoryTitle(story) {
   return _.get(story, 'title', 'Senza titolo');
 }
+
+// Trasforma la data in qualcosa di più facile da capire: "5 min fa", "2 ore fa"
+export function timeAgo(timestamp, now = Date.now()) {
+  const seconds = Math.floor(now / 1000 - timestamp);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  const days = Math.floor(hours / 24);
+
+  if (minutes < 1) return 'adesso';
+  if (minutes < 60) return `${minutes} min fa`;
+  if (hours < 24) return hours === 1 ? '1 ora fa' : `${hours} ore fa`;
+  return days === 1 ? '1 giorno fa' : `${days} giorni fa`;
+}
+
+// Da "https://www.github.com/pagina" ricavo solo "github.com"
+export function getDomain(url) {
+  try {
+    return new URL(url).hostname.replace('www.', '');
+  } catch {
+    return '';
+  }
+}
