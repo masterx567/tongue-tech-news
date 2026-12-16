@@ -1,6 +1,6 @@
 import _ from 'lodash';
 
-// L'API restituisce la data in secondi, JavaScript la vuole in millisecondi
+// Formatta la data
 export function formatDate(timestamp) {
   const date = new Date(timestamp * 1000);
   return date.toLocaleString('it-IT', {
@@ -12,17 +12,17 @@ export function formatDate(timestamp) {
   });
 }
 
-// Le news tipo "Ask HN" non hanno un url, quindi linko la pagina su Hacker News
+// Link della news
 export function getStoryLink(story) {
   return _.get(story, 'url', `https://news.ycombinator.com/item?id=${story.id}`);
 }
 
-// Se manca il titolo ne metto uno di riserva
+// Titolo della news
 export function getStoryTitle(story) {
   return _.get(story, 'title', 'Senza titolo');
 }
 
-// Trasforma la data in qualcosa di più facile da capire: "5 min fa", "2 ore fa"
+// Tempo trascorso
 export function timeAgo(timestamp, now = Date.now()) {
   const seconds = Math.floor(now / 1000 - timestamp);
   const minutes = Math.floor(seconds / 60);
@@ -35,9 +35,8 @@ export function timeAgo(timestamp, now = Date.now()) {
   return `${plural(days, 'giorno', 'giorni')} fa`;
 }
 
-// Da "https://www.github.com/pagina" ricavo solo "github.com"
+// Dominio del sito
 export function getDomain(url) {
-  // se l'url non è valido new URL dà errore, quindi restituisco una stringa vuota
   try {
     return new URL(url).hostname.replace('www.', '');
   } catch {
@@ -45,17 +44,17 @@ export function getDomain(url) {
   }
 }
 
-// Una news è "Popolare" se ha almeno 10 punti o 5 commenti
+// News popolare
 export function isPopular(story) {
   return (story.score || 0) >= 10 || (story.descendants || 0) >= 5;
 }
 
-// "1 punto" ma "2 punti": scelgo singolare o plurale
+// Singolare o plurale
 export function plural(n, singular, pluralWord) {
   return n === 1 ? `${n} ${singular}` : `${n} ${pluralWord}`;
 }
 
-// Tiene solo le news già caricate che contengono la parola cercata
+// Ricerca nelle news
 export function searchStories(stories, search) {
   const word = search.trim().toLowerCase();
   return stories.filter((story) => getStoryTitle(story).toLowerCase().includes(word));

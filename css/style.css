@@ -1,10 +1,10 @@
-/* --accent-dark serve per il pulsante: con il bianco sopra ha più contrasto */
+/* colori */
 :root {
   --accent: #ff4d6d; --accent-dark: #d6204a;
   --bg: #faf7f5; --card: #fff; --text: #1d1d1f; --muted: #5f5f66; --line: #ece8e5;
   --header-bg: rgba(255,255,255,.92);
 }
-/* tema scuro automatico se il telefono/computer è impostato così */
+/* tema scuro */
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121214; --card: #1e1e22; --text: #f2f2f4; --muted: #a8a8b0; --line: #2e2e34;
@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
 
-/* header fisso in alto: resta visibile mentre scorri */
+/* header */
 .header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: .8rem 1rem; text-align: center; }
 .header h1 { margin: 0; font-size: 1.5rem; }
 .header h1 span { color: var(--accent); }
@@ -44,7 +44,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 
 .news-title { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .6rem; }
 .news-title a { color: var(--text); text-decoration: none; }
-/* trucco: il link del titolo si allarga su tutta la card */
+/* card cliccabile */
 .news-title a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
 .news-card:hover .news-title a { color: var(--accent); }
 .news-title a:focus-visible { outline: none; }
@@ -52,7 +52,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 
 .news-meta { margin: 0; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .news-date { margin-left: auto; }
-/* il link ai commenti sta sopra al link della card */
+/* link ai commenti */
 .news-comments { position: relative; z-index: 1; color: var(--muted); text-decoration: none; }
 .news-comments:hover { color: var(--accent); text-decoration: underline; }
 
@@ -88,7 +88,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 .policy-table th, .policy-table td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
 .updated { color: var(--muted); font-size: .85rem; text-align: center; }
 
-/* sul telefono il pulsante è largo, così si preme facilmente col pollice */
+/* telefono */
 @media (max-width: 600px) {
   .header h1 { font-size: 1.3rem; }
   .hero h2 { font-size: 1.6rem; }

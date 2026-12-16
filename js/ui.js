@@ -5,35 +5,33 @@ const statusMessage = document.getElementById('status');
 const counter = document.getElementById('counter');
 const loadMoreButton = document.getElementById('load-more');
 
-// Crea un elemento HTML con una classe e un testo (così non ripeto sempre le stesse 3 righe)
+// Crea un elemento HTML
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.classList.add(className);
-  if (text) element.textContent = text; // textContent e non innerHTML, per sicurezza
+  if (text) element.textContent = text;
   return element;
 }
 
-// Crea il <li> di una news.
-// Il link del titolo copre tutta la card (vedi .news-title a::after nel CSS),
-// così si può toccare ovunque. Il link ai commenti resta cliccabile sopra.
+// Crea la card di una news
 export function createNewsElement(story) {
   const li = createElement('li', 'news-card');
 
-  // riga in alto: sito di provenienza e badge "Popolare"
+  // sito e badge
   const top = createElement('div', 'news-top');
   top.appendChild(createElement('span', 'news-source', getDomain(getStoryLink(story))));
   if (isPopular(story)) {
     top.appendChild(createElement('span', 'badge', 'Popolare'));
   }
 
-  // titolo con il link all'articolo
+  // titolo
   const title = createElement('h2', 'news-title');
   const link = createElement('a', '', getStoryTitle(story));
   link.href = getStoryLink(story);
   link.target = '_blank';
   title.appendChild(link);
 
-  // riga in basso: punti, commenti, autore e data
+  // dettagli
   const meta = createElement('p', 'news-meta');
   const score = createElement('span', '', `▲ ${plural(story.score || 0, 'punto', 'punti')}`);
   const comments = createElement('a', 'news-comments', `💬 ${plural(story.descendants || 0, 'commento', 'commenti')}`);
@@ -47,7 +45,7 @@ export function createNewsElement(story) {
   return li;
 }
 
-// Svuota la lista e mostra solo le news passate (serve per la ricerca)
+// Mostra le news
 export function renderNews(stories) {
   newsList.innerHTML = '';
   stories.forEach((story) => {
@@ -55,7 +53,7 @@ export function renderNews(stories) {
   });
 }
 
-// Card grigie che lampeggiano mentre aspetto le news (come Instagram o YouTube)
+// Card di caricamento
 export function showSkeleton(quantity) {
   for (let i = 0; i < quantity; i++) {
     const li = document.createElement('li');
@@ -67,24 +65,24 @@ export function showSkeleton(quantity) {
   newsList.setAttribute('aria-busy', 'true');
 }
 
-// Toglie le card grigie quando le news sono arrivate
+// Toglie le card di caricamento
 export function removeSkeleton() {
   document.querySelectorAll('.skeleton').forEach((card) => card.remove());
   newsList.setAttribute('aria-busy', 'false');
 }
 
-// Scrive un messaggio sotto la lista (rosso se è un errore)
+// Messaggio di stato o errore
 export function showMessage(text, isError = false) {
   statusMessage.textContent = text;
   statusMessage.classList.toggle('error', isError);
 }
 
-// Es. "Hai visto 20 notizie su 500"
+// Contatore
 export function showCounter(seen, total) {
   counter.textContent = `Hai visto ${seen} notizie su ${total}`;
 }
 
-// loading = disattiva il pulsante, visible = lo mostra o lo nasconde
+// Stato del pulsante
 export function setButton(loading, visible) {
   loadMoreButton.disabled = loading;
   loadMoreButton.hidden = !visible;

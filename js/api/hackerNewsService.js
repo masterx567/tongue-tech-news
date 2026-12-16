@@ -2,16 +2,15 @@ import axios from 'axios';
 
 const BASE_URL = 'https://hacker-news.firebaseio.com/v0';
 
-// Questa classe si occupa solo di parlare con le API di Hacker News.
-// Così la parte grafica non deve sapere niente di URL e chiamate HTTP.
+// Chiamate alle API di Hacker News
 export class HackerNewsService {
-  // Restituisce la lista degli ID delle ultime news (circa 500)
+  // ID delle ultime news
   async getNewStoriesIds() {
     const response = await axios.get(`${BASE_URL}/newstories.json`);
     return response.data;
   }
 
-  // Restituisce il dettaglio di una singola news
+  // Dettaglio di una news
   async getStory(id) {
     const response = await axios.get(`${BASE_URL}/item/${id}.json`);
     return response.data;
