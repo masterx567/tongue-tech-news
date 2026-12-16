@@ -3,7 +3,7 @@ import { formatDate, timeAgo, isPopular, plural, searchStories, getDomain, getSt
 
 describe('utils', () => {
   test('formatDate converte i secondi in data italiana', () => {
-    // 5 gennaio 2024 alle 09:07 ora locale
+    // 5 gennaio 2024, 09:07
     const timestamp = new Date(2024, 0, 5, 9, 7).getTime() / 1000;
     expect(formatDate(timestamp)).toBe('05/01/2024, 09:07');
   });

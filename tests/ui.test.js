@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// (serve per avere il DOM nei test)
 import { test, expect } from 'vitest';
 import { createNewsElement } from '../js/ui.js';
 

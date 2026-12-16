@@ -1,12 +1,12 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { NewsManager } from '../js/newsManager.js';
 
-// service finto: 25 ID, la news 3 è cancellata (null) e la 4 è stata rimossa
+// service finto
 const fakeService = {
   getNewStoriesIds: async () => Array.from({ length: 25 }, (_, i) => i + 1),
   getStory: async (id) => {
     if (id === 3) return null;
-    if (id === 4) return { id, dead: true, time: 0 }; // rimossa dai moderatori, senza titolo
+    if (id === 4) return { id, dead: true, time: 0 };
     return { id, title: 'News ' + id, time: 0 };
   },
 };

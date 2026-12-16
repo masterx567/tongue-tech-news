@@ -2,7 +2,7 @@ import { describe, test, expect, vi } from 'vitest';
 import axios from 'axios';
 import { HackerNewsService } from '../js/api/hackerNewsService.js';
 
-// non voglio chiamare davvero internet nei test, quindi simulo axios
+// axios simulato
 vi.mock('axios');
 
 describe('HackerNewsService', () => {
