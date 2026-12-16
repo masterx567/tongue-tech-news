@@ -65,12 +65,3 @@ Altri comandi:
 npm test        # esegue i test
 npm run build   # crea la versione di produzione nella cartella dist
 ```
-
-## Note sulla UX
-
-Per l'interfaccia ho seguito alcuni principi presi dai video di UX di Breccia:
-- **una sola azione per ogni cosa**: la card intera apre la news, senza pulsanti in più;
-- **gerarchia**: il titolo è la cosa più grande, fonte e data sono piccole sotto;
-- **dati tradotti in parole**: "5 min fa" accanto alla data completa;
-- **contrasto leggibile**: il pulsante usa un rosso più scuro, così il testo bianco si legge bene;
-- **zona del pollice**: su telefono il pulsante occupa tutta la larghezza.
