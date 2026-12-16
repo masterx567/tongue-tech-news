@@ -2,7 +2,6 @@
 export const NEWS_PER_PAGE = 10;
 
 // Gestisce la lista degli ID e tiene il conto di quante news ho già caricato.
-// Il service gli viene passato da fuori: nei test posso dargli un service finto.
 export class NewsManager {
   constructor(service) {
     this.service = service;
@@ -20,7 +19,6 @@ export class NewsManager {
     const nextIds = this.ids.slice(this.index, this.index + NEWS_PER_PAGE);
     this.index = this.index + NEWS_PER_PAGE;
 
-    // faccio partire le 10 chiamate insieme invece di aspettarle una per una
     const stories = await Promise.all(nextIds.map((id) => this.service.getStory(id)));
 
     // alcune news sono cancellate (null) o rimosse dai moderatori (dead, senza titolo)
