@@ -11,7 +11,7 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 ## Cosa fa
 
 - All'avvio mostra le **10 news più recenti** con titolo, link e data di pubblicazione.
-- Il pulsante **Load more** carica le 10 news successive e un contatore dice quante ne hai viste.
+- Il pulsante **Carica altre notizie** (il "Load more" della consegna) carica le 10 news successive e un contatore dice quante ne hai viste.
 - Tutta la card è cliccabile; sotto il titolo ci sono il sito di provenienza e da quanto tempo è uscita ("5 min fa").
 - Su telefono il pulsante è largo, per premerlo facilmente col pollice.
 - Pagina **Privacy e Cookie Policy**: l'app non usa cookie né strumenti di tracciamento.
