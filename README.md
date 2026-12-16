@@ -6,6 +6,8 @@ Web app che porta le ultime notizie del mondo tech direttamente sullo smartphone
 
 **👉 [Prova l'app](https://masterx567.github.io/tongue-tech-news/)**
 
+![Screenshot dell'app](img/screenshot.png)
+
 ## Funzionalità
 
 - All'avvio mostra le **10 news più recenti** (titolo, link, data di pubblicazione).
