@@ -11,7 +11,9 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 ## Cosa fa
 
 - All'avvio mostra le **10 news più recenti** con titolo, link e data di pubblicazione.
-- Il pulsante **Load more** carica le 10 news successive.
+- Il pulsante **Load more** carica le 10 news successive e un contatore dice quante ne hai viste.
+- Tutta la card è cliccabile; sotto il titolo ci sono il sito di provenienza e da quanto tempo è uscita ("5 min fa").
+- Su telefono il pulsante è largo, per premerlo facilmente col pollice.
 - Se c'è un problema di rete compare un messaggio di errore.
 
 ## Come funziona
@@ -63,3 +65,12 @@ Altri comandi:
 npm test        # esegue i test
 npm run build   # crea la versione di produzione nella cartella dist
 ```
+
+## Note sulla UX
+
+Per l'interfaccia ho seguito alcuni principi presi dai video di UX di Breccia:
+- **una sola azione per ogni cosa**: la card intera apre la news, senza pulsanti in più;
+- **gerarchia**: il titolo è la cosa più grande, fonte e data sono piccole sotto;
+- **dati tradotti in parole**: "5 min fa" accanto alla data completa;
+- **contrasto leggibile**: il pulsante usa un rosso più scuro, così il testo bianco si legge bene;
+- **zona del pollice**: su telefono il pulsante occupa tutta la larghezza.
