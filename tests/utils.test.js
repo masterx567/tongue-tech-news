@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
+import { formatDate, timeAgo, isPopular, plural, filterStories, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
 
 describe('utils', () => {
   test('formatDate converte i secondi in data italiana', () => {
@@ -49,4 +49,27 @@ test('plural sceglie singolare o plurale', () => {
   expect(plural(1, 'punto', 'punti')).toBe('1 punto');
   expect(plural(0, 'punto', 'punti')).toBe('0 punti');
   expect(plural(5, 'commento', 'commenti')).toBe('5 commenti');
+});
+
+describe('filterStories', () => {
+  const stories = [
+    { id: 1, title: 'Show HN: la mia app', score: 2 },
+    { id: 2, title: 'Ask HN: che libro leggere?', score: 30 },
+    { id: 3, title: 'Nuovo chip di Apple', score: 50, descendants: 10 },
+  ];
+
+  test('"all" senza ricerca restituisce tutto', () => {
+    expect(filterStories(stories, 'all', '')).toHaveLength(3);
+  });
+
+  test('filtra Popolari, Show HN e Ask HN', () => {
+    expect(filterStories(stories, 'popular', '').map((s) => s.id)).toEqual([2, 3]);
+    expect(filterStories(stories, 'show', '').map((s) => s.id)).toEqual([1]);
+    expect(filterStories(stories, 'ask', '').map((s) => s.id)).toEqual([2]);
+  });
+
+  test('la ricerca ignora maiuscole e spazi', () => {
+    expect(filterStories(stories, 'all', '  APPLE ').map((s) => s.id)).toEqual([3]);
+    expect(filterStories(stories, 'show', 'apple')).toHaveLength(0);
+  });
 });

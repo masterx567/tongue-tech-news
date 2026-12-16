@@ -10,14 +10,31 @@
 <body>
   <header class="header">
     <h1>Tongue <span>Tech News</span></h1>
-    <p>Le ultime notizie dal mondo tech, da Hacker News.</p>
   </header>
+
   <main class="container">
+    <section class="hero">
+      <p class="hero-label">Le ultime da Hacker News</p>
+      <h2>Pillole di tech,<br>dieci alla volta.</h2>
+      <p>Le notizie più fresche dal mondo della tecnologia, in un posto solo.<br>Tocca una card per leggere l'articolo.</p>
+    </section>
+
+    <div class="filters">
+      <input type="search" id="search" class="search" placeholder="Cerca nelle notizie caricate..." aria-label="Cerca nelle notizie caricate" />
+      <div class="chips" role="group" aria-label="Filtra le notizie">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">Tutte</button>
+        <button type="button" class="chip" data-filter="popular" aria-pressed="false">Popolari</button>
+        <button type="button" class="chip" data-filter="show" aria-pressed="false">Show HN</button>
+        <button type="button" class="chip" data-filter="ask" aria-pressed="false">Ask HN</button>
+      </div>
+    </div>
+
     <ul id="news-list" class="news-list" aria-live="polite"></ul>
     <p id="status" class="status" role="status"></p>
     <p id="counter" class="counter"></p>
     <button id="load-more" class="btn" type="button" hidden>Carica altre notizie</button>
   </main>
+
   <footer class="footer">
     Notizie da <a href="https://news.ycombinator.com" target="_blank">Hacker News</a> · <a href="privacy.html">Privacy e Cookie Policy</a>
   </footer>
