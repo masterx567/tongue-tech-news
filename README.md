@@ -1,17 +1,20 @@
 # Tongue Tech News
 
-Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https://github.com/HackerNews/API). L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando di lavorare nel team di **Tongue**, che porta l'informazione sugli smartphone in modo rapido e chiaro.
+Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https://github.com/HackerNews/API).
 
-## 🔗 Demo online
+L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando di lavorare nel team di **Tongue**, che porta l'informazione sugli smartphone in modo rapido e chiaro.
 
-**👉 [Prova l'app](https://masterx567.github.io/tongue-tech-news/)**
+## Demo online
+
+**[Prova l'app](https://masterx567.github.io/tongue-tech-news/)**
 
 ![Screenshot dell'app](img/screenshot.png)
 
 ## Cosa fa
 
 - All'avvio mostra le **10 news più recenti** con titolo, link e data di pubblicazione.
-- Il pulsante **Carica altre notizie** (il "Load more" della consegna) carica le 10 news successive e un contatore dice quante ne hai viste.
+- Il pulsante **Carica altre notizie** (il "Load more" della consegna) carica le 10 news successive.
+- Un contatore dice quante news hai visto.
 - Tutta la card è cliccabile.
 - Ogni card mostra sito di provenienza, punti, numero di commenti (con link alla discussione), autore e da quanto tempo è uscita ("5 min fa").
 - Le news con almeno 10 punti o 5 commenti hanno l'etichetta **Popolare**.
@@ -20,14 +23,15 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 - **Ricerca** per parola tra le news già caricate.
 - **Tema scuro** automatico se il telefono o il computer lo usano.
 - Su telefono il pulsante è largo, per premerlo facilmente col pollice.
-- Pagina **Privacy e Cookie Policy**: l'app non usa cookie né strumenti di tracciamento.
+- Pagina **Privacy e Cookie Policy**.
+- L'app non usa cookie né strumenti di tracciamento.
 - Se c'è un problema di rete compare un messaggio di errore.
 
 ## Come funziona
 
 1. L'app chiama `https://hacker-news.firebaseio.com/v0/newstories.json` e ottiene circa 500 ID.
 2. Prende i primi 10 ID e per ognuno chiama `https://hacker-news.firebaseio.com/v0/item/{id}.json`.
-3. Quando si clicca *Load more* prende i 10 ID successivi e ripete il punto 2.
+3. Quando si clicca *Carica altre notizie* prende i 10 ID successivi e ripete il punto 2.
 
 ## Struttura del progetto
 
@@ -48,7 +52,9 @@ Web app che mostra le ultime notizie del mondo tech prese da [Hacker News](https
 ## Design pattern
 
 Ho usato un **Service** (`HackerNewsService`): è l'unica classe che sa come chiamare le API.
+
 `NewsManager` riceve il service nel costruttore e la parte grafica (`ui.js`) non fa mai chiamate HTTP.
+
 In questo modo nei test posso passare un service finto e provare la logica senza internet.
 
 ## Tecnologie
