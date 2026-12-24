@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import get from 'lodash/get';
 
 // Link della discussione su Hacker News
 export function getDiscussionLink(story) {
@@ -7,7 +7,7 @@ export function getDiscussionLink(story) {
 
 // Link della news
 export function getStoryLink(story) {
-  return _.get(story, 'url', getDiscussionLink(story));
+  return get(story, 'url', getDiscussionLink(story));
 }
 
 // Dominio del sito

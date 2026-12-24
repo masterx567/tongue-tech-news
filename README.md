@@ -63,7 +63,7 @@ In questo modo nei test posso passare un service finto e provare la logica senza
 - [Vite](https://vitejs.dev/) per il server di sviluppo e la build
 - [Vitest](https://vitest.dev/) per i test
 - [Axios](https://axios-http.com/) per le chiamate HTTP
-- [Lodash](https://lodash.com/) (`_.get`) per leggere i dati delle news
+- [Lodash](https://lodash.com/) (solo `lodash/get`) per leggere i dati delle news
 - GitHub Pages + GitHub Actions per il deploy
 
 ## Avviare il progetto in locale

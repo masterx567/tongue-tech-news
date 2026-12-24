@@ -1,8 +1,8 @@
-import _ from 'lodash';
+import get from 'lodash/get';
 
 // Titolo della news
 export function getStoryTitle(story) {
-  return _.get(story, 'title', 'Senza titolo');
+  return get(story, 'title', 'Senza titolo');
 }
 
 // Singolare o plurale
