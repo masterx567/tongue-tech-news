@@ -39,4 +39,25 @@ describe('NewsManager', () => {
     expect(lastStories.length).toBe(5);
     expect(manager.hasMoreNews()).toBe(false);
   });
+
+  test('se una chiamata fallisce, il tentativo successivo riparte dalle stesse news', async () => {
+    let offline = false;
+    const unstableService = {
+      ...fakeService,
+      getStory: async (id) => {
+        if (offline && id === 15) throw new Error('Rete assente');
+        return fakeService.getStory(id);
+      },
+    };
+    manager = new NewsManager(unstableService);
+    await manager.loadIds();
+    await manager.loadNextNews();
+
+    offline = true;
+    await expect(manager.loadNextNews()).rejects.toThrow();
+
+    offline = false;
+    const stories = await manager.loadNextNews();
+    expect(stories.map((s) => s.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+  });
 });
