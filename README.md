@@ -25,7 +25,8 @@ L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando
 - Su telefono il pulsante è largo, per premerlo facilmente col pollice.
 - Pagina **Privacy e Cookie Policy**.
 - L'app non usa cookie né strumenti di tracciamento.
-- Se c'è un problema di rete compare un messaggio di errore.
+- Se una notizia non arriva, le altre si vedono lo stesso e quella mancante viene richiesta al caricamento successivo.
+- Se non ne arriva nessuna compare un messaggio di errore e si può riprovare dallo stesso punto.
 
 ## Come funziona
 
@@ -42,10 +43,14 @@ L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando
 ├── img/
 ├── js/
 │   ├── api/hackerNewsService.js   → chiamate alle API (axios)
-│   ├── newsManager.js             → gestione degli ID e del "Load more"
+│   ├── newsManager.js             → gestione delle news: ID, "Load more", elenco e ricerca
 │   ├── ui.js                      → creazione degli elementi nella pagina
-│   ├── utils.js                   → formattazione data e link (lodash)
-│   └── main.js                    → avvio dell'app
+│   ├── utils/
+│   │   ├── date.js                → formattazione delle date
+│   │   ├── links.js               → link e sito di provenienza
+│   │   ├── popularity.js          → regola dell'etichetta Popolare
+│   │   └── text.js                → titolo, singolare e plurale
+│   └── main.js                    → avvio dell'app e collegamento degli eventi
 └── tests/                         → test con Vitest
 ```
 
