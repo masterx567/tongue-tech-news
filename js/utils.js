@@ -53,9 +53,3 @@ export function isPopular(story) {
 export function plural(n, singular, pluralWord) {
   return n === 1 ? `${n} ${singular}` : `${n} ${pluralWord}`;
 }
-
-// Ricerca nelle news
-export function searchStories(stories, search) {
-  const word = search.trim().toLowerCase();
-  return stories.filter((story) => getStoryTitle(story).toLowerCase().includes(word));
-}

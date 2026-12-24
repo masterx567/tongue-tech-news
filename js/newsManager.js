@@ -1,7 +1,9 @@
+import { getStoryTitle } from './utils.js';
+
 // news per pagina
 export const NEWS_PER_PAGE = 10;
 
-// Gestisce gli ID e la paginazione
+// Gestisce le news: ID, paginazione, elenco e ricerca
 export class NewsManager {
   constructor(service) {
     this.service = service;
@@ -9,15 +11,29 @@ export class NewsManager {
     this.index = 0;
     // news non arrivate, da richiedere al prossimo caricamento
     this.failedIds = [];
+    // news scaricate finora
+    this.stories = [];
+    this.isLoading = false;
   }
 
-  // Scarica gli ID
-  async loadIds() {
-    this.ids = await this.service.getNewStoriesIds();
-  }
-
-  // Scarica le prossime news
+  // Scarica le prossime news e le aggiunge all'elenco
   async loadNextNews() {
+    this.isLoading = true;
+    try {
+      // ID scaricati solo la prima volta
+      if (this.ids.length === 0) {
+        this.ids = await this.service.getNewStoriesIds();
+      }
+      const newStories = await this.loadPage();
+      this.stories = this.stories.concat(newStories);
+      return newStories;
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  // Scarica una pagina di news
+  async loadPage() {
     // prima le news non arrivate la volta scorsa, poi le nuove
     const newIds = this.ids.slice(this.index, this.index + NEWS_PER_PAGE - this.failedIds.length);
     const nextIds = [...this.failedIds, ...newIds];
@@ -38,8 +54,19 @@ export class NewsManager {
     return loaded.filter((story) => story !== null && !story.deleted && !story.dead && story.title);
   }
 
-  // Ci sono altre news?
+  // Cerca una parola nei titoli delle news scaricate
+  search(text) {
+    const word = text.trim().toLowerCase();
+    return this.stories.filter((story) => getStoryTitle(story).toLowerCase().includes(word));
+  }
+
+  // La ricerca è senza risultati? Durante un caricamento non si può ancora dire
+  hasNoResults(text) {
+    return !this.isLoading && this.stories.length > 0 && this.search(text).length === 0;
+  }
+
+  // Ci sono altre news? Finché mancano gli ID sì: sono ancora tutte da caricare
   hasMoreNews() {
-    return this.failedIds.length > 0 || this.index < this.ids.length;
+    return this.ids.length === 0 || this.failedIds.length > 0 || this.index < this.ids.length;
   }
 }

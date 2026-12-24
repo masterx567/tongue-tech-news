@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { formatDate, timeAgo, isPopular, plural, searchStories, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
+import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from '../js/utils.js';
 
 describe('utils', () => {
   test('formatDate converte i secondi in data italiana', () => {
@@ -49,20 +49,4 @@ test('plural sceglie singolare o plurale', () => {
   expect(plural(1, 'punto', 'punti')).toBe('1 punto');
   expect(plural(0, 'punto', 'punti')).toBe('0 punti');
   expect(plural(5, 'commento', 'commenti')).toBe('5 commenti');
-});
-
-describe('searchStories', () => {
-  const stories = [
-    { id: 1, title: 'Show HN: la mia app' },
-    { id: 2, title: 'Nuovo chip di Apple' },
-  ];
-
-  test('senza parola restituisce tutto', () => {
-    expect(searchStories(stories, '')).toHaveLength(2);
-  });
-
-  test('ignora maiuscole e spazi', () => {
-    expect(searchStories(stories, '  APPLE ').map((s) => s.id)).toEqual([2]);
-    expect(searchStories(stories, 'zzz')).toHaveLength(0);
-  });
 });

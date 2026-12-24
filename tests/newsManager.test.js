@@ -14,9 +14,8 @@ const fakeService = {
 describe('NewsManager', () => {
   let manager;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     manager = new NewsManager(fakeService);
-    await manager.loadIds();
   });
 
   test('carica le prime 10 news e scarta quelle cancellate o rimosse', async () => {
@@ -53,7 +52,6 @@ describe('NewsManager', () => {
           return fakeService.getStory(id);
         },
       });
-      await manager.loadIds();
       await manager.loadNextNews();
     });
 
@@ -83,5 +81,37 @@ describe('NewsManager', () => {
       await manager.loadNextNews();
       expect(manager.hasMoreNews()).toBe(true);
     });
+  });
+
+  test('hasMoreNews è true prima del primo caricamento', () => {
+    expect(manager.hasMoreNews()).toBe(true);
+  });
+
+  test('conserva tutte le news scaricate', async () => {
+    await manager.loadNextNews();
+    await manager.loadNextNews();
+    expect(manager.stories.length).toBe(18);
+  });
+
+  test('search senza parola restituisce tutto', async () => {
+    await manager.loadNextNews();
+    expect(manager.search('')).toHaveLength(8);
+  });
+
+  test('search ignora maiuscole e spazi', async () => {
+    await manager.loadNextNews();
+    expect(manager.search('  NEWS 7 ').map((s) => s.id)).toEqual([7]);
+    expect(manager.search('zzz')).toHaveLength(0);
+  });
+
+  test('hasNoResults aspetta la fine del caricamento', async () => {
+    await manager.loadNextNews();
+    expect(manager.hasNoResults('zzz')).toBe(true);
+    expect(manager.hasNoResults('news')).toBe(false);
+
+    const loading = manager.loadNextNews();
+    expect(manager.hasNoResults('zzz')).toBe(false);
+    await loading;
+    expect(manager.hasNoResults('zzz')).toBe(true);
   });
 });
