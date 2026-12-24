@@ -10,13 +10,15 @@ const searchInput = document.getElementById('search');
 
 // tutte le news scaricate finora
 let allStories = [];
+let isLoading = false;
 
 // Aggiorna la lista con la ricerca
 function updateList() {
   const visible = searchStories(allStories, searchInput.value);
   renderNews(visible);
 
-  if (allStories.length > 0 && visible.length === 0) {
+  // durante il caricamento le news stanno ancora arrivando
+  if (!isLoading && allStories.length > 0 && visible.length === 0) {
     showMessage('Nessuna notizia trovata tra quelle caricate.\nProva a caricarne altre.');
   } else {
     showMessage('');
@@ -25,6 +27,7 @@ function updateList() {
 
 // Carica le news
 async function loadNews() {
+  isLoading = true;
   setButton(true, false);
   showMessage('');
   showSkeleton(NEWS_PER_PAGE);
@@ -36,11 +39,13 @@ async function loadNews() {
     }
     const stories = await newsManager.loadNextNews();
     allStories = allStories.concat(stories);
+    isLoading = false;
     removeSkeleton();
     updateList();
     showCounter(allStories.length, newsManager.ids.length);
   } catch (error) {
     console.error(error);
+    isLoading = false;
     removeSkeleton();
     showMessage('Errore nel caricamento delle news, riprova.', true);
   }

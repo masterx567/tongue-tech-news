@@ -1,6 +1,7 @@
 import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from './utils.js';
 
 const newsList = document.getElementById('news-list');
+const skeletonList = document.getElementById('skeleton-list');
 const statusMessage = document.getElementById('status');
 const counter = document.getElementById('counter');
 const loadMoreButton = document.getElementById('load-more');
@@ -53,21 +54,20 @@ export function renderNews(stories) {
   });
 }
 
-// Card di caricamento
+// Card di caricamento, in una lista separata dalle news
 export function showSkeleton(quantity) {
   for (let i = 0; i < quantity; i++) {
     const li = document.createElement('li');
     li.classList.add('news-card', 'skeleton');
-    li.setAttribute('aria-hidden', 'true');
     li.innerHTML = '<div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line medium"></div>';
-    newsList.appendChild(li);
+    skeletonList.appendChild(li);
   }
   newsList.setAttribute('aria-busy', 'true');
 }
 
 // Toglie le card di caricamento
 export function removeSkeleton() {
-  document.querySelectorAll('.skeleton').forEach((card) => card.remove());
+  skeletonList.innerHTML = '';
   newsList.setAttribute('aria-busy', 'false');
 }
 

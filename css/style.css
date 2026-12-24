@@ -33,6 +33,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 .search:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
 
 .news-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.news-list:not(:empty) + .news-list:not(:empty) { margin-top: .75rem; }
 
 /* card della news */
 .news-card { position: relative; background: var(--card); border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: box-shadow .2s, transform .2s; }

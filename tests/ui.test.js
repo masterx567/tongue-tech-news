@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 // (serve per avere il DOM nei test)
 import { test, expect } from 'vitest';
-import { createNewsElement } from '../js/ui.js';
+
+// ui.js cerca questi elementi appena viene importato
+document.body.innerHTML = '<ul id="news-list"></ul><ul id="skeleton-list"></ul>';
+const { createNewsElement, renderNews, showSkeleton, removeSkeleton } = await import('../js/ui.js');
 
 const story = { id: 7, title: 'Ciao', url: 'https://www.example.com/', time: 0, score: 128, descendants: 42, by: 'mario' };
 
@@ -30,4 +33,15 @@ test('badge "Popolare" solo per le news con molti punti o commenti', () => {
 test('il titolo non viene interpretato come HTML', () => {
   const li = createNewsElement({ id: 1, title: '<b>test</b>', time: 0 });
   expect(li.querySelector('b')).toBeNull();
+});
+
+test('aggiornare le news non toglie le card di caricamento', () => {
+  showSkeleton(3);
+  renderNews([story]);
+  expect(document.querySelectorAll('.skeleton')).toHaveLength(3);
+  expect(document.querySelectorAll('#news-list li')).toHaveLength(1);
+
+  removeSkeleton();
+  expect(document.querySelectorAll('.skeleton')).toHaveLength(0);
+  expect(document.querySelectorAll('#news-list li')).toHaveLength(1);
 });
