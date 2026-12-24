@@ -1,5 +1,5 @@
 import { formatDate, timeAgo } from './utils/date.js';
-import { getDomain, getStoryLink } from './utils/links.js';
+import { getDiscussionLink, getDomain, getStoryLink } from './utils/links.js';
 import { isPopular } from './utils/popularity.js';
 import { getStoryTitle, plural } from './utils/text.js';
 
@@ -39,7 +39,7 @@ export function createNewsElement(story) {
   const meta = createElement('p', 'news-meta');
   const score = createElement('span', '', `▲ ${plural(story.score || 0, 'punto', 'punti')}`);
   const comments = createElement('a', 'news-comments', `💬 ${plural(story.descendants || 0, 'commento', 'commenti')}`);
-  comments.href = `https://news.ycombinator.com/item?id=${story.id}`;
+  comments.href = getDiscussionLink(story);
   comments.target = '_blank';
   const author = createElement('span', '', `di ${story.by || 'anonimo'}`);
   const date = createElement('span', 'news-date', `${timeAgo(story.time)} · ${formatDate(story.time)}`);

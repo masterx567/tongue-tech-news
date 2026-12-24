@@ -1,8 +1,13 @@
 import _ from 'lodash';
 
+// Link della discussione su Hacker News
+export function getDiscussionLink(story) {
+  return `https://news.ycombinator.com/item?id=${story.id}`;
+}
+
 // Link della news
 export function getStoryLink(story) {
-  return _.get(story, 'url', `https://news.ycombinator.com/item?id=${story.id}`);
+  return _.get(story, 'url', getDiscussionLink(story));
 }
 
 // Dominio del sito
