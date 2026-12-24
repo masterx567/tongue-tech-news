@@ -1,4 +1,4 @@
-import { getStoryTitle } from './utils.js';
+import { getStoryTitle } from './utils/text.js';
 
 // news per pagina
 export const NEWS_PER_PAGE = 10;

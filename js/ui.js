@@ -1,4 +1,7 @@
-import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from './utils.js';
+import { formatDate, timeAgo } from './utils/date.js';
+import { getDomain, getStoryLink } from './utils/links.js';
+import { isPopular } from './utils/popularity.js';
+import { getStoryTitle, plural } from './utils/text.js';
 
 const newsList = document.getElementById('news-list');
 const skeletonList = document.getElementById('skeleton-list');
