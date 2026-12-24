@@ -12,7 +12,7 @@ const loadMoreButton = document.getElementById('load-more');
 // Crea un elemento HTML
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
-  if (className) element.classList.add(className);
+  if (className) element.className = className;
   if (text) element.textContent = text;
   return element;
 }
@@ -60,9 +60,12 @@ export function renderNews(stories) {
 // Card di caricamento, in una lista separata dalle news
 export function showSkeleton(quantity) {
   for (let i = 0; i < quantity; i++) {
-    const li = document.createElement('li');
-    li.classList.add('news-card', 'skeleton');
-    li.innerHTML = '<div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line medium"></div>';
+    const li = createElement('li', 'news-card skeleton');
+    li.append(
+      createElement('div', 'sk-line short'),
+      createElement('div', 'sk-line'),
+      createElement('div', 'sk-line medium'),
+    );
     skeletonList.appendChild(li);
   }
   newsList.setAttribute('aria-busy', 'true');
