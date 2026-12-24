@@ -38,7 +38,7 @@ async function loadNews() {
     allStories = allStories.concat(stories);
     removeSkeleton();
     updateList();
-    showCounter(Math.min(newsManager.index, newsManager.ids.length), newsManager.ids.length);
+    showCounter(allStories.length, newsManager.ids.length);
   } catch (error) {
     console.error(error);
     removeSkeleton();

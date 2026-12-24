@@ -40,24 +40,48 @@ describe('NewsManager', () => {
     expect(manager.hasMoreNews()).toBe(false);
   });
 
-  test('se una chiamata fallisce, il tentativo successivo riparte dalle stesse news', async () => {
-    let offline = false;
-    const unstableService = {
-      ...fakeService,
-      getStory: async (id) => {
-        if (offline && id === 15) throw new Error('Rete assente');
-        return fakeService.getStory(id);
-      },
-    };
-    manager = new NewsManager(unstableService);
-    await manager.loadIds();
-    await manager.loadNextNews();
+  describe('con la rete che non funziona', () => {
+    // ID delle news che non si riescono a scaricare
+    let brokenIds;
 
-    offline = true;
-    await expect(manager.loadNextNews()).rejects.toThrow();
+    beforeEach(async () => {
+      brokenIds = [];
+      manager = new NewsManager({
+        ...fakeService,
+        getStory: async (id) => {
+          if (brokenIds.includes(id)) throw new Error('Rete assente');
+          return fakeService.getStory(id);
+        },
+      });
+      await manager.loadIds();
+      await manager.loadNextNews();
+    });
 
-    offline = false;
-    const stories = await manager.loadNextNews();
-    expect(stories.map((s) => s.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    test('se falliscono tutte dà errore, e il tentativo successivo riparte dalle stesse news', async () => {
+      brokenIds = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+      await expect(manager.loadNextNews()).rejects.toThrow();
+
+      brokenIds = [];
+      const stories = await manager.loadNextNews();
+      expect(stories.map((s) => s.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+    });
+
+    test('se ne fallisce una restituisce le altre, e la richiede al tentativo successivo', async () => {
+      brokenIds = [15];
+      const stories = await manager.loadNextNews();
+      expect(stories.map((s) => s.id)).toEqual([11, 12, 13, 14, 16, 17, 18, 19, 20]);
+
+      brokenIds = [];
+      const nextStories = await manager.loadNextNews();
+      expect(nextStories.map((s) => s.id)).toEqual([15, 21, 22, 23, 24, 25]);
+      expect(manager.hasMoreNews()).toBe(false);
+    });
+
+    test('hasMoreNews resta true se manca ancora una news', async () => {
+      await manager.loadNextNews();
+      brokenIds = [25];
+      await manager.loadNextNews();
+      expect(manager.hasMoreNews()).toBe(true);
+    });
   });
 });
