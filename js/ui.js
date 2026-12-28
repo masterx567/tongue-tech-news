@@ -1,6 +1,10 @@
-import { formatDate, timeAgo, isPopular, plural, getDomain, getStoryLink, getStoryTitle } from './utils.js';
+import { formatDate, timeAgo } from './utils/date.js';
+import { getDiscussionLink, getDomain, getStoryLink } from './utils/links.js';
+import { isPopular } from './utils/popularity.js';
+import { getStoryTitle, plural } from './utils/text.js';
 
 const newsList = document.getElementById('news-list');
+const skeletonList = document.getElementById('skeleton-list');
 const statusMessage = document.getElementById('status');
 const counter = document.getElementById('counter');
 const loadMoreButton = document.getElementById('load-more');
@@ -8,7 +12,7 @@ const loadMoreButton = document.getElementById('load-more');
 // Crea un elemento HTML
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
-  if (className) element.classList.add(className);
+  if (className) element.className = className;
   if (text) element.textContent = text;
   return element;
 }
@@ -35,7 +39,7 @@ export function createNewsElement(story) {
   const meta = createElement('p', 'news-meta');
   const score = createElement('span', '', `▲ ${plural(story.score || 0, 'punto', 'punti')}`);
   const comments = createElement('a', 'news-comments', `💬 ${plural(story.descendants || 0, 'commento', 'commenti')}`);
-  comments.href = `https://news.ycombinator.com/item?id=${story.id}`;
+  comments.href = getDiscussionLink(story);
   comments.target = '_blank';
   const author = createElement('span', '', `di ${story.by || 'anonimo'}`);
   const date = createElement('span', 'news-date', `${timeAgo(story.time)} · ${formatDate(story.time)}`);
@@ -53,21 +57,23 @@ export function renderNews(stories) {
   });
 }
 
-// Card di caricamento
+// Card di caricamento, in una lista separata dalle news
 export function showSkeleton(quantity) {
   for (let i = 0; i < quantity; i++) {
-    const li = document.createElement('li');
-    li.classList.add('news-card', 'skeleton');
-    li.setAttribute('aria-hidden', 'true');
-    li.innerHTML = '<div class="sk-line short"></div><div class="sk-line"></div><div class="sk-line medium"></div>';
-    newsList.appendChild(li);
+    const li = createElement('li', 'news-card skeleton');
+    li.append(
+      createElement('div', 'sk-line short'),
+      createElement('div', 'sk-line'),
+      createElement('div', 'sk-line medium'),
+    );
+    skeletonList.appendChild(li);
   }
   newsList.setAttribute('aria-busy', 'true');
 }
 
 // Toglie le card di caricamento
 export function removeSkeleton() {
-  document.querySelectorAll('.skeleton').forEach((card) => card.remove());
+  skeletonList.innerHTML = '';
   newsList.setAttribute('aria-busy', 'false');
 }
 
