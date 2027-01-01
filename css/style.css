@@ -64,6 +64,8 @@ body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); col
 @keyframes pulse { 50% { opacity: .45; } }
 
 .status { white-space: pre-line; text-align: center; color: var(--muted); min-height: 1.5em; margin: .75rem 0 0; }
+/* senza messaggio non occupa spazio */
+.search-status:empty { min-height: 0; margin: 0; }
 .status.error { color: #e0464a; font-weight: 600; }
 .counter { text-align: center; color: var(--muted); font-size: .9rem; margin: .25rem 0 0; }
 
