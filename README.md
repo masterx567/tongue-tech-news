@@ -27,6 +27,8 @@ L'ho realizzata per il progetto JavaScript Avanzato di start2impact, immaginando
 - L'app non usa cookie né strumenti di tracciamento.
 - Se una notizia non arriva, le altre si vedono lo stesso e quella mancante viene richiesta al caricamento successivo.
 - Se non ne arriva nessuna compare un messaggio di errore e si può riprovare dallo stesso punto.
+- Se una chiamata non risponde entro 10 secondi viene considerata fallita, così il caricamento finisce sempre.
+- L'errore resta visibile anche usando la ricerca, fino al tentativo successivo.
 
 ## Come funziona
 
