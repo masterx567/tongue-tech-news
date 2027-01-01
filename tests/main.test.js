@@ -14,6 +14,7 @@ let online;
 
 const errorMessage = () => document.getElementById('status').textContent;
 const cards = () => document.querySelectorAll('#news-list .news-card');
+const searchMessage = () => document.getElementById('search-status').textContent;
 const loadMoreButton = () => document.getElementById('load-more');
 
 // Aspetta la fine del caricamento: il pulsante torna attivo
@@ -76,8 +77,12 @@ test('se fallisce "Carica altre notizie", la ricerca filtra ma l\'errore resta f
   writeInSearch('zzz');
   expect(cards()).toHaveLength(0);
   expect(errorMessage()).toBe(ERROR_TEXT);
+  expect(searchMessage()).toContain('Nessuna notizia trovata');
 
   writeInSearch('');
+  expect(searchMessage()).toBe('');
+  expect(errorMessage()).toBe(ERROR_TEXT);
+
   online = true;
   loadMoreButton().click();
   expect(errorMessage()).toBe('');

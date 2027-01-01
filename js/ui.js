@@ -5,7 +5,8 @@ import { getStoryTitle, plural } from './utils/text.js';
 
 const newsList = document.getElementById('news-list');
 const skeletonList = document.getElementById('skeleton-list');
-const statusMessage = document.getElementById('status');
+const searchMessage = document.getElementById('search-status');
+const errorMessage = document.getElementById('status');
 const counter = document.getElementById('counter');
 const loadMoreButton = document.getElementById('load-more');
 
@@ -77,10 +78,14 @@ export function removeSkeleton() {
   newsList.setAttribute('aria-busy', 'false');
 }
 
-// Messaggio di stato o errore
-export function showMessage(text, isError = false) {
-  statusMessage.textContent = text;
-  statusMessage.classList.toggle('error', isError);
+// Messaggio della ricerca
+export function showSearchMessage(text) {
+  searchMessage.textContent = text;
+}
+
+// Errore di caricamento
+export function showError(text) {
+  errorMessage.textContent = text;
 }
 
 // Contatore
